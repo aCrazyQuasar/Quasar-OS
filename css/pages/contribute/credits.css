@@ -66,6 +66,9 @@
 #credit-unknown{
     color: #3636dc;
 }
+#credit-frazil{
+    color: #7220d0;
+}
 #credit-error{
     background: linear-gradient( #002b00, #ff00f7, #390042);
     background-size: 100% 200%;
