@@ -99,7 +99,6 @@ export class Parser {
             case TokenType.Set:
             case TokenType.Const:
                 return this.#parse_var_declaration();
-            case TokenType.List:
             default:
                 return this.#parse_expr(); // fallback
         }
@@ -155,6 +154,10 @@ export class Parser {
 
     // Object expressions
     #parse_object_expr() {
+        if (this.#at().type === TokenType.OpenBracket) {
+            return this.#parse_list_expr();
+        }
+
         if (this.#at().type !== TokenType.OpenBrace) {
             return this.#parse_additive_expr();
         }
@@ -187,6 +190,27 @@ export class Parser {
         return new ObjectLiteral(properties);
     }
     
+    #parse_list_expr() {
+        this.#eat(); // yummy [
+        const value = [];
+
+        while (this.#not_eof() && this.#at().type !== TokenType.CloseBracket) {
+
+            item = this.#parse_expr()
+
+            if (this.#at().type === TokenType.CloseBracket) {
+                value.push(item);
+                continue;
+            }
+
+            this.#expect(TokenType.Comma, "Expected closing bracket or comma following item");
+            value.push(item);
+        }
+
+        this.#expect(TokenType.CloseBracket, "List declaration missing closing bracket");
+        return value;
+    }
+
     // Addition and subtraction
     #parse_additive_expr() {
         let left = this.#parse_multiplicative_expr();

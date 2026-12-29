@@ -40,7 +40,6 @@ export const TokenType = {
     // * Keywords
     Set: "Set",
     Const: "Const",
-    List: "List",
 
     // * Grouping Operators
     Equals: "Equals",
@@ -51,6 +50,8 @@ export const TokenType = {
     CloseParen: "CloseParen", // )
     OpenBrace: "OpenBrace", // {
     CloseBrace: "CloseBrace", // }
+    OpenBracket: "OpenBracket", // [
+    CloseBracket: "CloseBracket", // ]
     BinaryOperator: "BinaryOperator",
 
     // * EOF
@@ -134,6 +135,10 @@ export function tokenize (sourceCode) {
             tokens.push(createToken(src.shift(), TokenType.OpenBrace));
         } else if (src[0] === '}') {
             tokens.push(createToken(src.shift(), TokenType.CloseBrace));
+        } else if (src[0] === '[') {
+            tokens.push(createToken(src.shift(), TokenType.OpenBracket));
+        } else if (src[0] === ']') {
+            tokens.push(createToken(src.shift(), TokenType.CloseBracket));
         }
         else if (src[0] === '+' || src[0] === '-' || src[0] === '*' || src[0] === '/' || src[0] === '%') {     // Binary Operators
             tokens.push(createToken(src.shift(), TokenType.BinaryOperator));
